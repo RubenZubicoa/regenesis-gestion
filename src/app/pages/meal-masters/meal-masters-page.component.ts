@@ -180,7 +180,7 @@ export class MealMastersPageComponent {
     const current = this.draft();
     if (!current) return;
     const nextPreset = MEAL_SLOT_PRESETS[current.slots.length] ?? {
-      label: `Toma ${current.slots.length + 1}`,
+      label: `Comida ${current.slots.length + 1}`,
       time: '12:00',
       icon: 'restaurant-outline',
     };
@@ -198,7 +198,7 @@ export class MealMastersPageComponent {
   removeSlot(index: number): void {
     const current = this.draft();
     if (!current || current.slots.length <= 1) {
-      this.saveError.set('Debe quedar al menos una toma.');
+      this.saveError.set('Debe quedar al menos una comida.');
       return;
     }
     const slots = current.slots.filter((_, i) => i !== index);
@@ -221,7 +221,7 @@ export class MealMastersPageComponent {
   removeOption(optionIndex: number): void {
     const slot = this.activeSlot();
     if (!slot || slot.options.length <= 1) {
-      this.saveError.set('Cada toma necesita al menos una opción.');
+      this.saveError.set('Cada comida necesita al menos una opción.');
       return;
     }
     this.patchActiveSlot((current) => ({
@@ -371,13 +371,13 @@ export class MealMastersPageComponent {
 
   private buildPayload(slots: EditableSlot[]): MealSlot[] | null {
     if (slots.length === 0) {
-      this.saveError.set('Añade al menos una toma.');
+      this.saveError.set('Añade al menos una comida.');
       return null;
     }
 
     for (const [i, slot] of slots.entries()) {
       if (!slot.label.trim()) {
-        this.saveError.set(`La toma ${i + 1} necesita un nombre.`);
+        this.saveError.set(`La comida ${i + 1} necesita un nombre.`);
         this.activeIndex.set(i);
         return null;
       }

@@ -8,14 +8,14 @@
       <div>
         <p class="eyebrow">Cocina del plan</p>
         <h2 id="meals-dialog-title">{{ isEdit ? 'Gestionar comidas' : 'Crear plan de comidas' }}</h2>
-        <p class="board__client">{{ clientName() }} · {{ slots().length }} tomas · {{ totalOptions() }} opciones</p>
+        <p class="board__client">{{ clientName() }} · {{ slots().length }} comidas · {{ totalOptions() }} opciones</p>
       </div>
       <button type="button" class="board__close" (click)="close()" aria-label="Cerrar">×</button>
     </header>
 
     <div class="board__body">
       <aside class="rail">
-        <p class="rail__title">Tomas del día</p>
+        <p class="rail__title">Comidas del día</p>
         <div class="rail__list">
           @for (slot of slots(); track $index; let i = $index) {
             <button
@@ -31,14 +31,14 @@
             </button>
           }
         </div>
-        <button type="button" class="rail__add" (click)="addSlot()">+ Añadir toma</button>
+        <button type="button" class="rail__add" (click)="addSlot()">+ Añadir comida</button>
       </aside>
 
       @if (activeSlot(); as slot) {
         <section class="workspace">
           <div class="workspace__meta">
             <label class="field">
-              <span>Nombre de la toma</span>
+              <span>Nombre de la comida</span>
               <input
                 type="text"
                 [ngModel]="slot.label"
@@ -49,9 +49,8 @@
             <button
               type="button"
               class="ghost-btn ghost-btn--danger"
-              (click)="removeSlot(activeIndex())"
-              [disabled]="slots().length <= 1">
-              Eliminar toma
+              (click)="removeSlot(activeIndex())">
+              Eliminar comida
             </button>
           </div>
 
@@ -137,6 +136,11 @@
               </article>
             }
           </div>
+        </section>
+      } @else {
+        <section class="workspace workspace--empty">
+          <p>No hay comidas en este plan. Puedes guardar solo el archivo o añadir una comida.</p>
+          <button type="button" class="text-btn" (click)="addSlot()">+ Añadir comida</button>
         </section>
       }
     </div>

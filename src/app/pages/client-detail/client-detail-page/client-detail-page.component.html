@@ -200,36 +200,42 @@
             <p class="file-error">{{ fileError() }}</p>
           }
           @if (d.meal; as meal) {
-            <div class="meal-timeline">
-              @for (slot of meal.slots; track slot.label) {
-                <article class="meal-slot">
-                  <div class="meal-slot__time">
-                    <span class="meal-slot__dot"></span>
-                  </div>
-                  <div class="meal-slot__card">
-                    <h3>{{ slot.label }}</h3>
-                    <div class="meal-options">
-                      @for (opt of slot.options; track opt.name) {
-                        <div class="meal-option">
-                          <span class="meal-option__name">{{ opt.name }}</span>
-                          @if (opt.observations) {
-                            <span class="meal-option__desc">{{ opt.observations }}</span>
-                          }
-                          @if (opt.ingredients?.length) {
-                            <div class="meal-option__ings">
-                              @for (ing of opt.ingredients; track ing) {
-                                <span>{{ ing }}</span>
-                              }
-                            </div>
-                          }
-                          <span class="meal-option__kcal">{{ opt.kcal }} kcal</span>
-                        </div>
-                      }
+            @if (meal.slots.length) {
+              <div class="meal-timeline">
+                @for (slot of meal.slots; track slot.label) {
+                  <article class="meal-slot">
+                    <div class="meal-slot__time">
+                      <span class="meal-slot__dot"></span>
                     </div>
-                  </div>
-                </article>
-              }
-            </div>
+                    <div class="meal-slot__card">
+                      <h3>{{ slot.label }}</h3>
+                      <div class="meal-options">
+                        @for (opt of slot.options; track opt.name) {
+                          <div class="meal-option">
+                            <span class="meal-option__name">{{ opt.name }}</span>
+                            @if (opt.observations) {
+                              <span class="meal-option__desc">{{ opt.observations }}</span>
+                            }
+                            @if (opt.ingredients?.length) {
+                              <div class="meal-option__ings">
+                                @for (ing of opt.ingredients; track ing) {
+                                  <span>{{ ing }}</span>
+                                }
+                              </div>
+                            }
+                            <span class="meal-option__kcal">{{ opt.kcal }} kcal</span>
+                          </div>
+                        }
+                      </div>
+                    </div>
+                  </article>
+                }
+              </div>
+            } @else {
+              <p class="empty-panel">
+                Este plan no tiene comidas. Puedes adjuntar un archivo o añadirlas desde Gestionar comidas.
+              </p>
+            }
           } @else {
             <div class="empty-panel empty-panel--cta">
               <p>Aún no hay plan de comidas asignado a este cliente.</p>

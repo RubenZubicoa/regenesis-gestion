@@ -71,17 +71,12 @@ export class MealsDialogComponent implements OnInit {
   ngOnInit(): void {
     const current = this.meal();
     const seed = this.seed();
-    if (current?.slots?.length) {
-      this.slots.set(current.slots.map((slot) => this.toEditable(slot)));
+    if (current) {
+      this.slots.set((current.slots ?? []).map((slot) => this.toEditable(slot)));
     } else if (seed?.length) {
       this.slots.set(seed.map((slot) => this.toEditable(slot, true)));
     } else {
-      this.slots.set(
-        SLOT_PRESETS.map((preset) => ({
-          ...preset,
-          options: [emptyMealOptionDraft()],
-        })),
-      );
+      this.slots.set([]);
     }
     this.activeIndex.set(0);
     this.attachmentFile.set(null);
@@ -97,16 +92,12 @@ export class MealsDialogComponent implements OnInit {
   }
 
   addSlot(): void {
-    const nextPreset = SLOT_PRESETS[this.slots().length] ?? {
-      label: `Toma ${this.slots().length + 1}`,
-      time: '12:00',
-      icon: 'restaurant-outline',
-      options: [],
-    };
     this.slots.update((list) => [
       ...list,
       {
-        ...nextPreset,
+        label: `Comida ${list.length + 1}`,
+        time: SLOT_PRESETS[list.length]?.time || '12:00',
+        icon: SLOT_PRESETS[list.length]?.icon || 'restaurant-outline',
         options: [emptyMealOptionDraft()],
       },
     ]);
@@ -114,13 +105,10 @@ export class MealsDialogComponent implements OnInit {
   }
 
   removeSlot(index: number): void {
-    if (this.slots().length <= 1) {
-      this.saveError.set('Debe quedar al menos una toma.');
-      return;
-    }
+    this.saveError.set(null);
     this.slots.update((list) => list.filter((_, i) => i !== index));
-    const next = Math.min(this.activeIndex(), this.slots().length - 1);
-    this.activeIndex.set(Math.max(0, next));
+    const remaining = this.slots().length;
+    this.activeIndex.set(remaining === 0 ? 0 : Math.min(this.activeIndex(), remaining - 1));
   }
 
   updateSlot(field: 'label', value: string): void {
@@ -145,7 +133,7 @@ export class MealsDialogComponent implements OnInit {
     const idx = this.activeIndex();
     const slot = this.slots()[idx];
     if (!slot || slot.options.length <= 1) {
-      this.saveError.set('Cada toma necesita al menos una opción.');
+      this.saveError.set('Cada comida necesita al menos una opción.');
       return;
     }
     this.slots.update((list) =>
@@ -309,13 +297,11 @@ export class MealsDialogComponent implements OnInit {
 
   save(): void {
     if (this.deleting() || this.removingAttachment() || this.saving()) return;
-    const payload = this.buildPayload();
-    if (!payload) return;
 
     this.saving.set(true);
     this.saveError.set(null);
     this.mealsService
-      .save(this.clientId(), this.meal(), payload)
+      .save(this.clientId(), this.meal(), this.buildPayload())
       .pipe(
         switchMap((meal) => {
           const file = this.attachmentFile();
@@ -361,38 +347,22 @@ export class MealsDialogComponent implements OnInit {
     this.close();
   }
 
-  private buildPayload(): MealSlot[] | null {
-    const slots = this.slots();
-    if (slots.length === 0) {
-      this.saveError.set('Añade al menos una toma.');
-      return null;
-    }
-
-    for (const [i, slot] of slots.entries()) {
-      if (!slot.label.trim()) {
-        this.saveError.set(`La toma ${i + 1} necesita un nombre.`);
-        this.activeIndex.set(i);
-        return null;
-      }
+  private buildPayload(): MealSlot[] {
+    return this.slots().flatMap((slot, index) => {
       const options = slot.options
         .map((opt) => toMealOption(opt))
         .filter((opt): opt is MealOption => opt != null);
-
-      if (options.length === 0) {
-        this.saveError.set(`Añade al menos una opción en “${slot.label}”.`);
-        this.activeIndex.set(i);
-        return null;
-      }
-    }
-
-    return slots.map((slot, index) => ({
-      label: slot.label.trim(),
-      time: slot.time.trim() || SLOT_PRESETS[index]?.time || '12:00',
-      icon: slot.icon || 'restaurant-outline',
-      options: slot.options
-        .map((opt) => toMealOption(opt))
-        .filter((opt): opt is MealOption => opt != null),
-    }));
+      const label = slot.label.trim();
+      if (!label || options.length === 0) return [];
+      return [
+        {
+          label,
+          time: slot.time.trim() || SLOT_PRESETS[index]?.time || '12:00',
+          icon: slot.icon || 'restaurant-outline',
+          options,
+        },
+      ];
+    });
   }
 
   private toEditable(slot: MealSlot, ensureOption = false): EditableSlot {
