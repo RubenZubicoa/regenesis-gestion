@@ -331,16 +331,13 @@ export class ManageRoutinePageComponent {
     if (this.saving() || this.removingAttachment()) return;
 
     const clientId = this.clientId();
-    const days = this.days();
+    const daysToSave: EditableDay[] = [];
 
-    for (const [i, day] of days.entries()) {
+    for (const [i, day] of this.days().entries()) {
+      if (day.exercises.length === 0) continue;
+
       if (!day.day.trim() || !day.focus.trim() || !day.duration.trim()) {
         this.saveError.set(`Completa nombre, foco y duración del día ${i + 1}.`);
-        this.activeDayUid.set(day.uid);
-        return;
-      }
-      if (day.exercises.length === 0) {
-        this.saveError.set(`Añade al menos un ejercicio en “${day.day}”.`);
         this.activeDayUid.set(day.uid);
         return;
       }
@@ -351,6 +348,7 @@ export class ManageRoutinePageComponent {
           return;
         }
       }
+      daysToSave.push(day);
     }
 
     this.saving.set(true);
@@ -361,7 +359,7 @@ export class ManageRoutinePageComponent {
       .sync(
         clientId,
         this.originalIds(),
-        days.map((d) => ({
+        daysToSave.map((d) => ({
           _id: d._id,
           day: d.day,
           focus: d.focus,
