@@ -48,12 +48,10 @@ function normalizeTone(value: unknown): VideoLibraryTone {
 
 function normalizeItem(raw: unknown): VideoLibraryItem {
   const r = asRecord(raw);
-  const phase = Number(r['phase'] ?? 1);
   return {
     title: String(r['title'] ?? '').trim(),
     type: normalizeKind(r['type']),
     length: String(r['length'] ?? '').trim(),
-    phase: phase >= 1 && phase <= 3 ? phase : 1,
     url: String(r['url'] ?? '').trim(),
   };
 }
@@ -125,7 +123,6 @@ export class VideoLibraryService {
         title: item.title.trim(),
         type: item.type,
         length: item.length.trim(),
-        phase: item.phase,
         url: item.url.trim(),
       })),
     };

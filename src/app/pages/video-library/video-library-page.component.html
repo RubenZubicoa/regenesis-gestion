@@ -114,17 +114,6 @@
                   </button>
                 }
               </div>
-              <div class="chips">
-                @for (item of phaseFilters; track item.key) {
-                  <button
-                    type="button"
-                    class="chip"
-                    [class.is-on]="phaseFilter() === item.key"
-                    (click)="setPhase(item.key)">
-                    {{ item.label }}
-                  </button>
-                }
-              </div>
             </div>
 
             @if (visiblePieces().length === 0) {
@@ -155,7 +144,6 @@
                           <span>▶</span>
                         </div>
                       }
-                      <span class="poster__ticket">Fase {{ entry.item.phase }}</span>
                       <button
                         type="button"
                         class="poster__open"

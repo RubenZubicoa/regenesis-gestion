@@ -22,7 +22,7 @@
           }
         </div>
         <div class="profile__info">
-          <p class="eyebrow">{{ d.programName }} · Fase {{ d.client.phase }}/{{ d.client.totalPhases }}</p>
+          <p class="eyebrow">{{ d.programName }} · {{ d.client.isActive ? 'Activo' : 'Inactivo' }}</p>
           <h1>{{ d.client.fullName }}</h1>
           <p class="profile__goal">{{ d.client.goal }} · {{ d.client.plan }}</p>
           <div class="profile__chips">
@@ -39,13 +39,26 @@
             <button type="button" class="profile__btn profile__btn--ghost" (click)="openPasswordDialog()">
               Cambiar contraseña
             </button>
-            <button type="button" class="profile__btn profile__btn--ghost" (click)="openPhaseDialog()">
-              Cambiar fase
+            <button
+              type="button"
+              class="profile__btn profile__btn--ghost"
+              (click)="toggleClientActive()"
+              [disabled]="togglingStatus()">
+              {{
+                togglingStatus()
+                  ? 'Guardando…'
+                  : d.client.isActive
+                    ? 'Desactivar'
+                    : 'Activar'
+              }}
             </button>
             <button type="button" class="profile__btn profile__btn--ghost" (click)="openRenewPlanDialog()">
               Renovar plan
             </button>
           </div>
+          @if (statusError()) {
+            <p class="profile__status-error">{{ statusError() }}</p>
+          }
         </div>
         <div class="profile__ring">
           <svg viewBox="0 0 120 120" class="ring">
@@ -756,16 +769,6 @@
         [clientName]="d.client.fullName"
         (saved)="onPasswordSaved()"
         (closed)="closePasswordDialog()"
-      />
-    }
-  }
-
-  @if (phaseDialogOpen()) {
-    @if (detail(); as d) {
-      <app-phase-dialog
-        [client]="d.client"
-        (saved)="onPhaseSaved($event)"
-        (closed)="closePhaseDialog()"
       />
     }
   }

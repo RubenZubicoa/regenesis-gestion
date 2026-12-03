@@ -14,7 +14,7 @@ export interface Client {
   endDate: string;
   week: number;
   totalWeeks: number;
-  phase: number;
-  totalPhases: number;
+  /** Si el cliente puede usar la app. */
+  isActive: boolean;
   avatar: string;
 }

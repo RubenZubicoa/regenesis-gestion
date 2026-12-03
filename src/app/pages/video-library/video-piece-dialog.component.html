@@ -42,32 +42,15 @@
         />
       </label>
 
-      <div class="field-row">
-        <label class="field">
-          <span>{{ type() === 'PDF' ? 'Extensión' : 'Duración' }}</span>
-          <input
-            type="text"
-            [ngModel]="length()"
-            (ngModelChange)="length.set($event)"
-            [placeholder]="type() === 'PDF' ? '8 pág.' : '12 min'"
-          />
-        </label>
-
-        <div class="field">
-          <span>Fase</span>
-          <div class="phase-row" role="group" aria-label="Fase">
-            @for (item of phases; track item) {
-              <button
-                type="button"
-                class="phase-btn"
-                [class.is-on]="phase() === item"
-                (click)="phase.set(item)">
-                {{ item }}
-              </button>
-            }
-          </div>
-        </div>
-      </div>
+      <label class="field">
+        <span>{{ type() === 'PDF' ? 'Extensión' : 'Duración' }}</span>
+        <input
+          type="text"
+          [ngModel]="length()"
+          (ngModelChange)="length.set($event)"
+          [placeholder]="type() === 'PDF' ? '8 pág.' : '12 min'"
+        />
+      </label>
 
       <label class="field">
         <span>URL</span>

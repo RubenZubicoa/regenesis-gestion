@@ -16,8 +16,7 @@ export const MOCK_CLIENTS: Client[] = [
     endDate: '2026-09-03',
     week: 7,
     totalWeeks: 12,
-    phase: 2,
-    totalPhases: 3,
+    isActive: true,
     avatar:
       'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face',
   },
@@ -35,8 +34,7 @@ export const MOCK_CLIENTS: Client[] = [
     endDate: '2026-09-23',
     week: 4,
     totalWeeks: 12,
-    phase: 1,
-    totalPhases: 3,
+    isActive: true,
     avatar: 'https://i.pravatar.cc/400?img=5',
   },
   {
@@ -53,8 +51,7 @@ export const MOCK_CLIENTS: Client[] = [
     endDate: '2026-07-22',
     week: 11,
     totalWeeks: 16,
-    phase: 3,
-    totalPhases: 3,
+    isActive: false,
     avatar: 'https://i.pravatar.cc/400?img=33',
   },
   {
@@ -71,8 +68,7 @@ export const MOCK_CLIENTS: Client[] = [
     endDate: '2026-10-07',
     week: 2,
     totalWeeks: 12,
-    phase: 1,
-    totalPhases: 3,
+    isActive: true,
     avatar: 'https://i.pravatar.cc/400?img=9',
   },
   {
@@ -89,8 +85,7 @@ export const MOCK_CLIENTS: Client[] = [
     endDate: '2026-05-24',
     week: 12,
     totalWeeks: 12,
-    phase: 3,
-    totalPhases: 3,
+    isActive: false,
     avatar: 'https://i.pravatar.cc/400?img=15',
   },
   {
@@ -107,8 +102,7 @@ export const MOCK_CLIENTS: Client[] = [
     endDate: '2026-09-12',
     week: 6,
     totalWeeks: 12,
-    phase: 2,
-    totalPhases: 3,
+    isActive: true,
     avatar: 'https://i.pravatar.cc/400?img=20',
   },
 ];

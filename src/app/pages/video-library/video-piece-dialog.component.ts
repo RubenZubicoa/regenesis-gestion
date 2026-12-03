@@ -22,11 +22,8 @@ export class VideoPieceDialogComponent implements OnInit {
   readonly title = signal('');
   readonly type = signal<VideoLibraryKind>('Vídeo');
   readonly length = signal('');
-  readonly phase = signal(1);
   readonly url = signal('');
   readonly saveError = signal<string | null>(null);
-
-  readonly phases = [1, 2, 3];
 
   ngOnInit(): void {
     const current = this.piece();
@@ -34,7 +31,6 @@ export class VideoPieceDialogComponent implements OnInit {
     this.title.set(current.title);
     this.type.set(current.type);
     this.length.set(current.length);
-    this.phase.set(current.phase);
     this.url.set(current.url);
   }
 
@@ -61,7 +57,6 @@ export class VideoPieceDialogComponent implements OnInit {
       title,
       type: this.type(),
       length,
-      phase: this.phase(),
       url,
     });
   }

@@ -16,7 +16,6 @@ import { VideoCollectionDialogComponent } from './video-collection-dialog.compon
 import { VideoPieceDialogComponent } from './video-piece-dialog.component';
 
 type KindFilter = 'all' | VideoLibraryKind;
-type PhaseFilter = 'all' | 1 | 2 | 3;
 
 @Component({
   selector: 'app-video-library-page',
@@ -38,7 +37,6 @@ export class VideoLibraryPageComponent {
   readonly selectedId = signal<string | null>(null);
   readonly query = signal('');
   readonly kindFilter = signal<KindFilter>('all');
-  readonly phaseFilter = signal<PhaseFilter>('all');
 
   readonly collectionDialogOpen = signal(false);
   readonly editingCollection = signal<VideoLibraryCategory | null>(null);
@@ -50,13 +48,6 @@ export class VideoLibraryPageComponent {
     { key: 'all', label: 'Todo' },
     { key: 'Vídeo', label: 'Vídeos' },
     { key: 'PDF', label: 'PDFs' },
-  ];
-
-  readonly phaseFilters: { key: PhaseFilter; label: string }[] = [
-    { key: 'all', label: 'Todas las fases' },
-    { key: 1, label: 'Fase 1' },
-    { key: 2, label: 'Fase 2' },
-    { key: 3, label: 'Fase 3' },
   ];
 
   readonly selected = computed(() => {
@@ -79,11 +70,9 @@ export class VideoLibraryPageComponent {
     if (!col) return [];
     const q = this.query().trim().toLowerCase();
     const kind = this.kindFilter();
-    const phase = this.phaseFilter();
     return col.items
       .map((item, index) => ({ item, index }))
       .filter(({ item }) => (kind === 'all' ? true : item.type === kind))
-      .filter(({ item }) => (phase === 'all' ? true : item.phase === phase))
       .filter(({ item }) => {
         if (!q) return true;
         return (
@@ -129,10 +118,6 @@ export class VideoLibraryPageComponent {
 
   setKind(kind: KindFilter): void {
     this.kindFilter.set(kind);
-  }
-
-  setPhase(phase: PhaseFilter): void {
-    this.phaseFilter.set(phase);
   }
 
   selectCollection(id: string): void {

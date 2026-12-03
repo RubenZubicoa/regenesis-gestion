@@ -1,4 +1,4 @@
-<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="phase-dialog-title">
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="status-dialog-title">
   <button type="button" class="sheet__backdrop" (click)="close()" aria-label="Cerrar"></button>
 
   <div class="board">
@@ -6,8 +6,8 @@
 
     <header class="board__head">
       <div>
-        <p class="eyebrow">Progreso del programa</p>
-        <h2 id="phase-dialog-title">Cambiar fase</h2>
+        <p class="eyebrow">Acceso a la app</p>
+        <h2 id="status-dialog-title">Cambiar estado</h2>
       </div>
       <button type="button" class="board__close" (click)="close()" aria-label="Cerrar">×</button>
     </header>
@@ -15,17 +15,22 @@
     <p class="phase-note">{{ client().fullName }}</p>
 
     <div class="board__body">
-      <p class="hint">Elige la fase en la que está el cliente ahora.</p>
-      <div class="phase-toggle" role="group" aria-label="Fase del cliente">
-        @for (item of phases; track item) {
-          <button
-            type="button"
-            class="phase-btn"
-            [class.is-on]="phase() === item"
-            (click)="setPhase(item)">
-            Fase {{ item }}
-          </button>
-        }
+      <p class="hint">Si el cliente está inactivo, no podrá usar la aplicación.</p>
+      <div class="phase-toggle" role="group" aria-label="Estado del cliente">
+        <button
+          type="button"
+          class="phase-btn"
+          [class.is-on]="isActive()"
+          (click)="setActive(true)">
+          Activo
+        </button>
+        <button
+          type="button"
+          class="phase-btn"
+          [class.is-on]="!isActive()"
+          (click)="setActive(false)">
+          Inactivo
+        </button>
       </div>
     </div>
 
@@ -47,7 +52,7 @@
           class="save-btn"
           (click)="save()"
           [disabled]="saving()">
-          {{ saving() ? 'Guardando…' : 'Guardar fase' }}
+          {{ saving() ? 'Guardando…' : 'Guardar estado' }}
         </button>
       </div>
     </footer>

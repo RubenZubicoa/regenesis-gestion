@@ -41,7 +41,6 @@ type SpecGroupKey =
 const DEFAULT_COACH = 'Onatz Health Coach';
 const DEFAULT_PLAN = 'Método Regenesis';
 const DEFAULT_TOTAL_WEEKS = 12;
-const DEFAULT_TOTAL_PHASES = 3;
 
 @Component({
   selector: 'app-new-client-page',
@@ -273,8 +272,7 @@ export class NewClientPageComponent implements OnInit, OnDestroy {
           endDate,
           week: 1,
           totalWeeks,
-          phase: 1,
-          totalPhases: DEFAULT_TOTAL_PHASES,
+          isActive: true,
           avatar: avatarFile ? undefined : defaultAvatar(fullName),
           avatarFile: avatarFile ?? undefined,
         });
@@ -367,8 +365,7 @@ export class NewClientPageComponent implements OnInit, OnDestroy {
       endDate: input.endDate,
       week: current.week,
       totalWeeks: input.totalWeeks,
-      phase: current.phase,
-      totalPhases: current.totalPhases,
+      isActive: current.isActive,
       avatar: input.avatarFile ? undefined : this.avatar() || current.avatar,
       avatarFile: input.avatarFile ?? undefined,
     });

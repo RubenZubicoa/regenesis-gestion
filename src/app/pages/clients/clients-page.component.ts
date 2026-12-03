@@ -26,9 +26,8 @@ export class ClientsPageComponent {
 
   readonly filters: { key: ClientFilterKey; label: string }[] = [
     { key: 'all', label: 'Todos' },
-    { key: 1, label: 'Fase 1' },
-    { key: 2, label: 'Fase 2' },
-    { key: 3, label: 'Fase 3' },
+    { key: 'active', label: 'Activos' },
+    { key: 'inactive', label: 'Inactivos' },
   ];
 
   readonly filtered = computed(() => {
@@ -36,7 +35,8 @@ export class ClientsPageComponent {
     const f = this.filter();
     return this.listItems()
       .filter((item) => {
-        const matchFilter = f === 'all' || item.phase === f;
+        const matchFilter =
+          f === 'all' || (f === 'active' ? item.isActive : !item.isActive);
 
         const matchQuery =
           !q ||
@@ -55,9 +55,8 @@ export class ClientsPageComponent {
     const items = this.listItems();
     return {
       total: items.length,
-      phase1: items.filter((i) => i.phase === 1).length,
-      phase2: items.filter((i) => i.phase === 2).length,
-      phase3: items.filter((i) => i.phase === 3).length,
+      active: items.filter((i) => i.isActive).length,
+      inactive: items.filter((i) => !i.isActive).length,
     };
   });
 

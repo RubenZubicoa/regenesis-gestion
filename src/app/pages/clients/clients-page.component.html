@@ -20,16 +20,12 @@
         <span class="metric__label">Clientes</span>
       </div>
       <div class="metric metric--gold">
-        <span class="metric__value">{{ stats().phase1 }}</span>
-        <span class="metric__label">Fase 1</span>
+        <span class="metric__value">{{ stats().active }}</span>
+        <span class="metric__label">Activos</span>
       </div>
       <div class="metric metric--teal">
-        <span class="metric__value">{{ stats().phase2 }}</span>
-        <span class="metric__label">Fase 2</span>
-      </div>
-      <div class="metric metric--blue">
-        <span class="metric__value">{{ stats().phase3 }}</span>
-        <span class="metric__label">Fase 3</span>
+        <span class="metric__value">{{ stats().inactive }}</span>
+        <span class="metric__label">Inactivos</span>
       </div>
     </div>
   </div>
@@ -90,7 +86,7 @@
                 <p class="review-when">{{ review.date }}</p>
               } @else {
                 <p class="review-when review-when--soft">
-                  Fase {{ client.phase }}/{{ client.totalPhases }}
+                  {{ client.isActive ? 'Activo' : 'Inactivo' }}
                 </p>
               }
               <div class="client-card__meta">

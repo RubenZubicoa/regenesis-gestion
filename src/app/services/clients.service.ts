@@ -31,8 +31,7 @@ export interface ClientCreatePayload {
   endDate: string;
   week: number;
   totalWeeks: number;
-  phase: number;
-  totalPhases: number;
+  isActive: boolean;
   avatar?: string;
   avatarFile?: File;
 }
@@ -93,9 +92,9 @@ export class ClientsService {
       .pipe(map(() => undefined));
   }
 
-  changePhase(client: Client, phase: number): Observable<Client> {
+  changeActive(client: Client, isActive: boolean): Observable<Client> {
     const { _id, ...fields } = client;
-    return this.update(_id, { ...fields, phase });
+    return this.update(_id, { ...fields, isActive });
   }
 
   private toFormData(
@@ -115,8 +114,7 @@ export class ClientsService {
     body.append('endDate', payload.endDate);
     body.append('week', String(payload.week));
     body.append('totalWeeks', String(payload.totalWeeks));
-    body.append('phase', String(payload.phase));
-    body.append('totalPhases', String(payload.totalPhases));
+    body.append('isActive', String(payload.isActive));
 
     if ('password' in payload && payload.password) {
       body.append('contraseña', payload.password);

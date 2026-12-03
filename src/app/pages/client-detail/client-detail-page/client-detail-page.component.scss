@@ -148,9 +148,20 @@
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.16);
 
-  &:hover {
+  &:hover:not(:disabled) {
     background: rgba(255, 255, 255, 0.18);
   }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.profile__status-error {
+  margin: 0.65rem 0 0;
+  color: #ffb4ab;
+  font-size: 0.82rem;
 }
 
 .chip {

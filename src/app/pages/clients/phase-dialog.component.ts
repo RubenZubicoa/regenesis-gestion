@@ -4,12 +4,12 @@ import type { Client } from '../../models/client';
 import { ClientsService } from '../../services/clients.service';
 
 @Component({
-  selector: 'app-phase-dialog',
+  selector: 'app-client-status-dialog',
   standalone: true,
   templateUrl: './phase-dialog.component.html',
   styleUrl: './phase-dialog.component.scss',
 })
-export class PhaseDialogComponent implements OnInit {
+export class ClientStatusDialogComponent implements OnInit {
   private readonly clients = inject(ClientsService);
 
   readonly client = input.required<Client>();
@@ -17,21 +17,16 @@ export class PhaseDialogComponent implements OnInit {
   readonly saved = output<Client>();
   readonly closed = output<void>();
 
-  readonly phase = signal(1);
+  readonly isActive = signal(true);
   readonly saving = signal(false);
   readonly saveError = signal<string | null>(null);
 
   ngOnInit(): void {
-    this.phase.set(this.client().phase);
+    this.isActive.set(this.client().isActive);
   }
 
-  get phases(): number[] {
-    const total = this.client().totalPhases || 3;
-    return Array.from({ length: total }, (_, i) => i + 1);
-  }
-
-  setPhase(phase: number): void {
-    this.phase.set(phase);
+  setActive(value: boolean): void {
+    this.isActive.set(value);
   }
 
   close(): void {
@@ -40,17 +35,11 @@ export class PhaseDialogComponent implements OnInit {
   }
 
   save(): void {
-    const phase = this.phase();
     const current = this.client();
-    if (phase < 1 || phase > (current.totalPhases || 3)) {
-      this.saveError.set('Selecciona una fase válida.');
-      return;
-    }
-
     this.saving.set(true);
     this.saveError.set(null);
 
-    this.clients.changePhase(current, phase).subscribe({
+    this.clients.changeActive(current, this.isActive()).subscribe({
       next: (client) => {
         this.saving.set(false);
         this.saved.emit(client);

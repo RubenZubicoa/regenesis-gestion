@@ -2,7 +2,6 @@ export type VideoLibraryItemDB = {
     title: string;
     type: 'Vídeo' | 'PDF';
     length: string;
-    phase: number;
     url: string;
 };
 
@@ -18,7 +17,6 @@ export type VideoLibraryItem = {
     title: string;
     type: 'Vídeo' | 'PDF';
     length: string;
-    phase: number;
     url: string;
 };
 
@@ -45,7 +43,6 @@ export function toVideoLibraryItem(item: VideoLibraryItemDB): VideoLibraryItem {
         title: item.title,
         type: item.type,
         length: item.length,
-        phase: item.phase,
         url: item.url,
     };
 }

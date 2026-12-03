@@ -46,6 +46,19 @@ function num(raw: ApiRecord, key: string, fallback = 0): number {
   return Number(raw[key] ?? fallback);
 }
 
+function bool(raw: ApiRecord, key: string, fallback = true): boolean {
+  const value = raw[key];
+  if (typeof value === 'boolean') return value;
+  if (typeof value === 'number') return value === 1;
+  if (typeof value === 'string') {
+    const normalized = value.trim().toLowerCase();
+    if (normalized === 'true' || normalized === '1') return true;
+    if (normalized === 'false' || normalized === '0') return false;
+  }
+  if (value === undefined || value === null || value === '') return fallback;
+  return Boolean(value);
+}
+
 export function normalizeId(id: unknown): string {
   if (typeof id === 'string') return id;
   if (id && typeof id === 'object' && '$oid' in id) {
@@ -79,8 +92,7 @@ export function normalizeClient(raw: unknown): Client {
     endDate: normalizeDate(r['endDate']),
     week: num(r, 'week', 1),
     totalWeeks: num(r, 'totalWeeks', 12),
-    phase: num(r, 'phase', 1),
-    totalPhases: num(r, 'totalPhases', 3),
+    isActive: bool(r, 'isActive', true),
     avatar: str(r, 'avatar'),
   };
 }

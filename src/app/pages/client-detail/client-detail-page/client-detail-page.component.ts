@@ -22,6 +22,7 @@ import {
 import type { Weight } from '../../../models/weight';
 import type { Wellness } from '../../../models/wellness';
 import { ClientDetailService } from '../../../services/client-detail.service';
+import { ClientsService } from '../../../services/clients.service';
 import { FilesAttachmentsService } from '../../../services/files-attachments.service';
 import { MeasurementsDialogComponent } from '../measurements-dialog/measurements-dialog.component';
 import { ProgressDateRangeFilterComponent } from '../progress-date-range-filter/progress-date-range-filter.component';
@@ -34,7 +35,6 @@ import { WellnessDialogComponent } from '../wellness-dialog/wellness-dialog.comp
 import { WeightDialogComponent } from '../weight-dialog/weight-dialog.component';
 import { WeightTargetDialogComponent } from '../weight-target-dialog/weight-target-dialog.component';
 import { PasswordDialogComponent } from '../../clients/password-dialog.component';
-import { PhaseDialogComponent } from '../../clients/phase-dialog.component';
 import { MacrosDialogComponent } from '../macros-dialog/macros-dialog.component';
 import { MealsDialogComponent } from '../meals-dialog/meals-dialog.component';
 import { ShoppingListPanelComponent } from '../shopping-list-panel/shopping-list-panel.component';
@@ -62,7 +62,6 @@ type TabKey = 'nutrition' | 'training' | 'progress';
     LoadMealPlanDialogComponent,
     SupplementsDialogComponent,
     PasswordDialogComponent,
-    PhaseDialogComponent,
     RenewPlanDialogComponent,
     WeightDialogComponent,
     WeightTargetDialogComponent,
@@ -89,6 +88,7 @@ export class ClientDetailPageComponent {
   private readonly router = inject(Router);
 
   private readonly clientDetailService = inject(ClientDetailService);
+  private readonly clientsApi = inject(ClientsService);
   private readonly filesApi = inject(FilesAttachmentsService);
 
 
@@ -109,7 +109,8 @@ export class ClientDetailPageComponent {
 
   readonly supplementsDialogOpen = signal(false);
   readonly passwordDialogOpen = signal(false);
-  readonly phaseDialogOpen = signal(false);
+  readonly togglingStatus = signal(false);
+  readonly statusError = signal<string | null>(null);
   readonly renewPlanDialogOpen = signal(false);
   readonly weightDialogOpen = signal(false);
   readonly weightTargetDialogOpen = signal(false);
@@ -659,23 +660,25 @@ export class ClientDetailPageComponent {
     this.passwordDialogOpen.set(false);
   }
 
-  openPhaseDialog(): void {
-    this.phaseDialogOpen.set(true);
-  }
-
-  closePhaseDialog(): void {
-    this.phaseDialogOpen.set(false);
-  }
-
-  onPhaseSaved(client: Client): void {
+  toggleClientActive(): void {
     const current = this.detail();
-    if (current) {
-      this.detail.set({
-        ...current,
-        client: { ...current.client, ...client },
-      });
-    }
-    this.phaseDialogOpen.set(false);
+    if (!current || this.togglingStatus()) return;
+
+    this.togglingStatus.set(true);
+    this.statusError.set(null);
+    this.clientsApi.changeActive(current.client, !current.client.isActive).subscribe({
+      next: (client) => {
+        this.togglingStatus.set(false);
+        this.detail.set({
+          ...current,
+          client: { ...current.client, ...client },
+        });
+      },
+      error: (err: Error) => {
+        this.togglingStatus.set(false);
+        this.statusError.set(err.message || 'No se pudo cambiar el estado del cliente.');
+      },
+    });
   }
 
   openRenewPlanDialog(): void {
